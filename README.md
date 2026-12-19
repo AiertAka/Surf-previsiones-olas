@@ -1,6 +1,6 @@
 # Surf previsiones olas
 
-Modelos de previsión de surf para tres spots de Bizkaia (**Lekeitio, Laga y Mundaka**) y una mini web
+Modelos de previsión de surf para cuatro spots de Bizkaia (**Lekeitio, Laga (Peñón y La Sponga) y Mundaka**) y una mini web
 demo. El objetivo es que el mismo método sirva después para cualquier otro spot.
 
 ## La idea
@@ -56,6 +56,7 @@ Se ejecutan en orden. Cada uno explica en texto qué hace cada paso y por qué.
 | `02_limpieza_analisis_copernicus` | Limpia el oleaje, elige el punto de malla de cada spot y lo analiza (rosas de swell, climatología, temporales, protección de Lekeitio) |
 | `03_descarga_viento_marea_euskalmet` | Descarga el viento de Open-Meteo, un año de marea del mareógrafo de Bilbao y prepara el acceso a Euskalmet |
 | `04_union_oleaje_viento_marea` | Calcula la marea de cualquier fecha, clasifica el viento según cada playa y lo une todo en una tabla |
+| `05_calibrar_ventanas_exposicion` | Mide con datos qué fracción del swell de mar abierto llega a cada spot según su dirección y ajusta su ventana de exposición |
 
 ## Puesta en marcha (Windows, PowerShell)
 
@@ -86,7 +87,7 @@ valores vacíos.
 - [x] Comparativa de modelos de previsión
 - [x] Viento, marea y tabla unificada (notebooks 03 y 04)
 - [ ] Descargar las estaciones de Euskalmet (notebook 03, falta ejecutarlo con tus claves)
-- [ ] Calibrar las ventanas de exposición de cada spot
-- [ ] Entrenar y evaluar el modelo (altura en rompiente y nota de 1 a 5)
+- [x] Calibrar las ventanas de exposición de cada spot
+- [ ] Altura en rompiente (fórmula de rotura) y nota de 1 a 5 con reglas por spot
 - [ ] Validar con boyas y estaciones de Euskalmet
 - [ ] Mini web demo con la previsión de 7 días
