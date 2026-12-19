@@ -84,7 +84,8 @@ valores vacíos.
 - [x] Estructura del repositorio y gestión segura de claves
 - [x] Descarga, limpieza y análisis del oleaje (2015-2025)
 - [x] Comparativa de modelos de previsión
-- [ ] Viento, marea y tabla unificada (notebooks 03 y 04, en pruebas)
+- [x] Viento, marea y tabla unificada (notebooks 03 y 04)
+- [ ] Descargar las estaciones de Euskalmet (notebook 03, falta ejecutarlo con tus claves)
 - [ ] Calibrar las ventanas de exposición de cada spot
 - [ ] Entrenar y evaluar el modelo (altura en rompiente y nota de 1 a 5)
 - [ ] Validar con boyas y estaciones de Euskalmet
