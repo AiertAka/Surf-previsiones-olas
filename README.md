@@ -1,7 +1,7 @@
 # Surf previsiones olas
 
-Modelos de previsión de surf para cuatro spots de Bizkaia (**Lekeitio, Laga (Peñón y La Sponga) y Mundaka**) y una mini web
-demo. El objetivo es que el mismo método sirva después para cualquier otro spot.
+Modelos de previsión de surf para cuatro spots de Bizkaia (**Lekeitio, Laga (Peñón y La Sponga) y Mundaka**), más
+**Ogella** como spot de prueba para comprobar cómo se añade uno nuevo, y una mini web demo. El objetivo es que el mismo método sirva después para cualquier otro spot.
 
 ## La idea
 
@@ -58,7 +58,8 @@ Se ejecutan en orden. Cada uno explica en texto qué hace cada paso y por qué.
 | `04_union_oleaje_viento_marea` | Calcula la marea de cualquier fecha, clasifica el viento según cada playa y lo une todo en una tabla |
 | `05_calibrar_ventanas_exposicion` | Mide con datos qué fracción del swell de mar abierto llega a cada spot según su dirección y ajusta su ventana de exposición |
 | `06_altura_rompiente_y_nota` | Calcula el swell que llega a cada spot, la altura de la ola al romper y una nota de 1 a 5 con reglas por spot, y la compara con una previsión sin protección ni marea |
-| `07_modelos_aprendizaje_automatico` | Entrena y compara modelos de scikit-learn (lineal, Ridge, k vecinos, bosque aleatorio, gradient boosting, red neuronal y un híbrido con la física) frente a líneas base, con separación temporal y validación cruzada |
+| `07_modelos_aprendizaje_automatico` | Entrena y compara modelos de scikit-learn (lineal, Ridge, k vecinos, bosque aleatorio, gradient boosting, red neuronal y un híbrido con la física), con y sin contexto temporal, frente a líneas base, con separación temporal y validación cruzada; mide cuánto histórico necesita un spot nuevo (Ogella) |
+| `08_prevision_series_temporales` | Prevé el swell de las próximas 1 a 72 horas solo con el pasado de la serie (persistencia, climatología, autorregresivo, SARIMAX, gradient boosting y red neuronal con retardos) y mide hasta qué horizonte sirven |
 
 ## Puesta en marcha (Windows, PowerShell)
 
@@ -92,5 +93,7 @@ valores vacíos.
 - [x] Calibrar las ventanas de exposición de cada spot
 - [x] Altura en rompiente (fórmula de rotura) y nota de 1 a 5 con reglas por spot
 - [x] Comparar modelos de aprendizaje automático con la ventana física (notebook 07)
+- [x] Previsión con series temporales y curva de aprendizaje de un spot nuevo (notebooks 07 y 08)
+- [ ] Coordenadas exactas, rangos y marea de Ogella (ahora son provisionales)
 - [ ] Validar con medidas reales (Euskalmet no tiene boyas activas junto a los spots)
 - [ ] Mini web demo con la previsión de 7 días

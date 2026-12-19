@@ -6,6 +6,7 @@ netCDF4
 requests
 matplotlib
 scikit-learn
+statsmodels
 copernicusmarine
 pyarrow
 pyjwt
