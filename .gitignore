@@ -225,6 +225,10 @@ __marimo__/
 # ---------------- Proyecto surf ----------------
 # API keys: NUNCA se suben
 config/api_keys.json
+config/*.pem
+config/*.key
+config/*.zip
+*.pem
 
 # Datos y modelos generados (pesan mucho y se regeneran con los notebooks)
 datos/originales/*
