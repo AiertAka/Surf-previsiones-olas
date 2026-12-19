@@ -17,6 +17,7 @@ config/
 datos/
   originales/             datos tal como se descargan de cada fuente, sin tocar
   transformados/          datos limpios y unificados en un mismo formato
+docs/                     documentación (comparativa de modelos de previsión…)
 notebooks/                todo el trabajo, en .ipynb explicados con markdown
 modelos/                  modelos entrenados
 resultados/figuras/       gráficos
