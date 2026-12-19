@@ -1,5 +1,5 @@
 {
- "_nota": "Coordenadas del pico de cada ola. Las ventanas de aquí son las iniciales puestas a mano; las calibradas las genera el notebook 05 en datos/transformados/ventanas_calibradas.json. Direcciones en grados, de donde viene el swell (0 = N, 315 = NO). 'marea': 'baja' si el spot solo funciona con marea baja, 'todas' si no depende de la marea. 'surf': rango de altura en rompiente (m) en el que funciona cada ola y periodo de pico (s) a partir del cual el swell es de máxima calidad; valores iniciales para ajustar con la experiencia.",
+ "_nota": "Coordenadas del pico de cada ola. Las ventanas de aquí son las iniciales puestas a mano; las calibradas las genera el notebook 05 en datos/transformados/ventanas_calibradas.json. Direcciones en grados, de donde viene el swell (0 = N, 315 = NO). 'marea': 'baja' si el spot solo funciona con marea baja, 'todas' si no depende de la marea. 'surf': altura de ola en la previsión de mar abierto (la que dan las webs de previsión) con la que cada spot empieza a funcionar, está perfecto y se pasa, según la experiencia local; el notebook 06 la convierte en altura en rompiente. periodo_bueno_s: periodo de pico a partir del cual el swell es de máxima calidad.",
  "spots": {
   "lekeitio": {
    "nombre": "Lekeitio",
@@ -14,11 +14,11 @@
    "protegido": true,
    "comentario": "Izquierda en marea baja. Bahía protegida por la isla de San Nicolás y el cabo: entra mucho menos swell.",
    "surf": {
-    "altura_min": 0.8,
-    "altura_ideal_min": 1.6,
-    "altura_ideal_max": 2.4,
-    "altura_max": 3.5,
-    "periodo_bueno": 14
+    "prevision_min_m": 1.5,
+    "prevision_ideal_min_m": 2.0,
+    "prevision_ideal_max_m": 2.5,
+    "prevision_max_m": 3.5,
+    "periodo_bueno_s": 14
    }
   },
   "laga": {
@@ -34,11 +34,11 @@
    "protegido": false,
    "comentario": "Pico del Peñón, en el lado este de la playa. Abierta al NO y N, recoge casi todo el swell.",
    "surf": {
-    "altura_min": 0.8,
-    "altura_ideal_min": 1.5,
-    "altura_ideal_max": 2.2,
-    "altura_max": 3.2,
-    "periodo_bueno": 14
+    "prevision_min_m": 0.8,
+    "prevision_ideal_min_m": 1.1,
+    "prevision_ideal_max_m": 1.6,
+    "prevision_max_m": 2.2,
+    "periodo_bueno_s": 14
    }
   },
   "laga_sponga": {
@@ -54,11 +54,11 @@
    "protegido": false,
    "comentario": "Pico de La Sponga, en el lado oeste de la playa de Laga. Solo funciona en marea baja.",
    "surf": {
-    "altura_min": 0.8,
-    "altura_ideal_min": 1.4,
-    "altura_ideal_max": 2.0,
-    "altura_max": 2.8,
-    "periodo_bueno": 14
+    "prevision_min_m": 0.8,
+    "prevision_ideal_min_m": 1.1,
+    "prevision_ideal_max_m": 1.6,
+    "prevision_max_m": 2.2,
+    "periodo_bueno_s": 14
    }
   },
   "mundaka": {
@@ -74,11 +74,11 @@
    "protegido": false,
    "comentario": "Izquierda de desembocadura. Necesita swell del NO con periodo largo y marea adecuada.",
    "surf": {
-    "altura_min": 1.4,
-    "altura_ideal_min": 2.4,
-    "altura_ideal_max": 3.5,
-    "altura_max": 5.0,
-    "periodo_bueno": 15
+    "prevision_min_m": 1.2,
+    "prevision_ideal_min_m": 1.5,
+    "prevision_ideal_max_m": 2.2,
+    "prevision_max_m": 3.5,
+    "periodo_bueno_s": 15
    }
   }
  }
