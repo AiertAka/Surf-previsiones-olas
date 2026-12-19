@@ -11,7 +11,7 @@
    "caida": 30,
    "atenuacion_min": 0.05,
    "protegido": true,
-   "comentario": "Bahía protegida por la isla de San Nicolás y el cabo. Entra mucho menos swell."
+   "comentario": "Bahía protegida por la isla de San Nicolás y el cabo. Entra mucho menos swell. Solo en marea baja."
   },
   "laga": {
    "nombre": "Laga",
