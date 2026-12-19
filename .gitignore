@@ -226,6 +226,7 @@ __marimo__/
 # API keys: NUNCA se suben
 config/api_keys.json
 config/*.pem
+config/euskalmet/
 config/*.key
 config/*.zip
 *.pem
