@@ -58,6 +58,7 @@ Se ejecutan en orden. Cada uno explica en texto qué hace cada paso y por qué.
 | `04_union_oleaje_viento_marea` | Calcula la marea de cualquier fecha, clasifica el viento según cada playa y lo une todo en una tabla |
 | `05_calibrar_ventanas_exposicion` | Mide con datos qué fracción del swell de mar abierto llega a cada spot según su dirección y ajusta su ventana de exposición |
 | `06_altura_rompiente_y_nota` | Calcula el swell que llega a cada spot, la altura de la ola al romper y una nota de 1 a 5 con reglas por spot, y la compara con una previsión sin protección ni marea |
+| `07_modelos_aprendizaje_automatico` | Entrena y compara modelos de scikit-learn (lineal, Ridge, k vecinos, bosque aleatorio, gradient boosting, red neuronal y un híbrido con la física) frente a líneas base, con separación temporal y validación cruzada |
 
 ## Puesta en marcha (Windows, PowerShell)
 
@@ -90,5 +91,6 @@ valores vacíos.
 - [ ] Descargar las estaciones de Euskalmet (notebook 03, falta ejecutarlo con tus claves)
 - [x] Calibrar las ventanas de exposición de cada spot
 - [x] Altura en rompiente (fórmula de rotura) y nota de 1 a 5 con reglas por spot
-- [ ] Validar con boyas y estaciones de Euskalmet
+- [x] Comparar modelos de aprendizaje automático con la ventana física (notebook 07)
+- [ ] Validar con medidas reales (Euskalmet no tiene boyas activas junto a los spots)
 - [ ] Mini web demo con la previsión de 7 días
