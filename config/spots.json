@@ -1,39 +1,55 @@
 {
- "_nota": "Coordenadas y ventanas iniciales aproximadas. Se calibran en el notebook de ventanas de exposición. Direcciones en grados, de donde viene el swell (0 = N, 315 = NO).",
+ "_nota": "Coordenadas del pico de cada ola. Las ventanas de aquí son las iniciales puestas a mano; las calibradas las genera el notebook 05 en datos/transformados/ventanas_calibradas.json. Direcciones en grados, de donde viene el swell (0 = N, 315 = NO). 'marea': 'baja' si el spot solo funciona con marea baja, 'todas' si no depende de la marea.",
  "spots": {
   "lekeitio": {
    "nombre": "Lekeitio",
-   "lat": 43.366,
-   "lon": -2.503,
+   "lat": 43.366172,
+   "lon": -2.494464,
    "orientacion_costa": 20,
    "ventana_centro": 0,
    "ventana_apertura": 40,
    "caida": 30,
    "atenuacion_min": 0.05,
+   "marea": "baja",
    "protegido": true,
-   "comentario": "Bahía protegida por la isla de San Nicolás y el cabo. Entra mucho menos swell. Solo en marea baja."
+   "comentario": "Izquierda en marea baja. Bahía protegida por la isla de San Nicolás y el cabo: entra mucho menos swell."
   },
   "laga": {
-   "nombre": "Laga",
-   "lat": 43.414,
-   "lon": -2.652,
+   "nombre": "Laga (Peñón)",
+   "lat": 43.411596,
+   "lon": -2.656681,
    "orientacion_costa": 340,
    "ventana_centro": 330,
    "ventana_apertura": 100,
    "caida": 60,
    "atenuacion_min": 0.2,
+   "marea": "todas",
    "protegido": false,
-   "comentario": "Playa abierta al NO y N. Recoge casi todo el swell."
+   "comentario": "Pico del Peñón, en el lado este de la playa. Abierta al NO y N, recoge casi todo el swell."
+  },
+  "laga_sponga": {
+   "nombre": "Laga (La Sponga)",
+   "lat": 43.41141,
+   "lon": -2.663518,
+   "orientacion_costa": 340,
+   "ventana_centro": 330,
+   "ventana_apertura": 100,
+   "caida": 60,
+   "atenuacion_min": 0.2,
+   "marea": "baja",
+   "protegido": false,
+   "comentario": "Pico de La Sponga, en el lado oeste de la playa de Laga. Solo funciona en marea baja."
   },
   "mundaka": {
    "nombre": "Mundaka",
-   "lat": 43.408,
-   "lon": -2.698,
+   "lat": 43.409773,
+   "lon": -2.695729,
    "orientacion_costa": 330,
    "ventana_centro": 315,
    "ventana_apertura": 50,
    "caida": 40,
    "atenuacion_min": 0.1,
+   "marea": "todas",
    "protegido": false,
    "comentario": "Izquierda de desembocadura. Necesita swell del NO con periodo largo y marea adecuada."
   }
