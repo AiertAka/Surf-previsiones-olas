@@ -1,12 +1,31 @@
 # Surf previsiones olas
 
-Modelos de previsión de surf para **Lekeitio, Laga y Mundaka**, con un enfoque que se puede
-generalizar a otros spots, y una mini web demo.
+Modelos de previsión de surf para tres spots de Bizkaia (**Lekeitio, Laga y Mundaka**) y una mini web
+demo. El objetivo es que el mismo método sirva después para cualquier otro spot.
 
-La idea clave: cada spot tiene una **ventana de exposición**, es decir, las direcciones de swell que
-le entran de lleno. Un spot protegido como Lekeitio recibe mucho menos oleaje cuando el swell no
-viene de su ventana. La fórmula es común y solo cambian los parámetros de cada spot
-(`config/spots.json`), así que un spot nuevo solo necesita su descripción.
+## La idea
+
+Las previsiones habituales, como Windguru, muestran la ola **en mar abierto**: no saben que Lekeitio está
+protegida por la isla de San Nicolás y el cabo, y que con un swell del oeste entra mucho menos ola que en
+Laga. Este proyecto añade esa pieza que falta. Cada spot tiene una **ventana de exposición**, el rango de
+direcciones de swell que le entran de lleno, y fuera de ella la ola se atenúa según la dirección, el
+periodo y la marea. La fórmula es común para todos los spots y solo cambian los parámetros de cada uno
+(`config/spots.json`), así que añadir un spot nuevo consiste en describirlo.
+
+Los datos ya respaldan la idea. Con el mismo mar, Lekeitio recibe solo un 40 % de la ola de Laga cuando el
+swell viene del oeste-noroeste, un 60 % con noroeste y un 90 % con norte (notebook 02).
+
+En [docs/comparativa_modelos_prevision.md](docs/comparativa_modelos_prevision.md) se explica cómo predicen
+Windguru, Surfline y Puertos del Estado y dónde encaja este proyecto.
+
+## Fuentes de datos
+
+| Dato | Fuente | Periodo | Clave |
+|---|---|---|---|
+| Oleaje horario (altura, periodo, dirección, swell y mar de viento) | Copernicus Marine, reanálisis `IBI_MULTIYEAR_WAV_005_006` (malla de ~3 km) | 2015-2025 | Cuenta gratuita de Copernicus |
+| Viento horario | Open-Meteo Historical API (reanálisis) | 2015-2025 | No |
+| Marea | Mareógrafo de Bilbao de Puertos del Estado, con predicción armónica (UTide) | Medido 2023; calculado 2015-2026 | No |
+| Viento medido en la costa | API de Euskalmet | Para validar | Claves de Euskalmet |
 
 ## Estructura
 
@@ -14,37 +33,60 @@ viene de su ventana. La fórmula es común y solo cambian los parámetros de cad
 config/
   api_keys.example.json   plantilla de claves (la real, api_keys.json, NO se sube)
   spots.json              descripción y ventana de exposición de cada spot
+  euskalmet/              claves de Euskalmet (NO se sube)
 datos/
   originales/             datos tal como se descargan de cada fuente, sin tocar
-  transformados/          datos limpios y unificados en un mismo formato
-docs/                     documentación (comparativa de modelos de previsión…)
-notebooks/                todo el trabajo, en .ipynb explicados con markdown
+  transformados/          datos limpios y unificados
+docs/                     documentación (comparativa de modelos de previsión)
+notebooks/                todo el trabajo, en notebooks explicados paso a paso
 modelos/                  modelos entrenados
-resultados/figuras/       gráficos
+resultados/figuras/       gráficos que generan los notebooks
 web/                      mini web demo
 ```
 
-`datos/` y `modelos/` no se suben a GitHub porque pesan mucho y se regeneran con los notebooks.
+`datos/` y `modelos/` no se suben a GitHub porque pesan mucho y se regeneran ejecutando los notebooks.
 
-## Puesta en marcha
+## Notebooks
 
-```bash
+Se ejecutan en orden. Cada uno explica en texto qué hace cada paso y por qué.
+
+| Notebook | Qué hace |
+|---|---|
+| `01_descarga_copernicus` | Descarga el oleaje horario 2015-2025 de Copernicus |
+| `02_limpieza_analisis_copernicus` | Limpia el oleaje, elige el punto de malla de cada spot y lo analiza (rosas de swell, climatología, temporales, protección de Lekeitio) |
+| `03_descarga_viento_marea_euskalmet` | Descarga el viento de Open-Meteo, un año de marea del mareógrafo de Bilbao y prepara el acceso a Euskalmet |
+| `04_union_oleaje_viento_marea` | Calcula la marea de cualquier fecha, clasifica el viento según cada playa y lo une todo en una tabla |
+
+## Puesta en marcha (Windows, PowerShell)
+
+```powershell
+git clone https://github.com/AiertAka/Surf-previsiones-olas.git
+cd Surf-previsiones-olas
 python -m venv .venv
-source .venv/bin/activate        # en Windows: .venv\Scripts\activate
+.venv\Scripts\activate
 pip install -r requirements.txt
-cp config/api_keys.example.json config/api_keys.json   # y rellena tus claves
-jupyter lab
+copy config\api_keys.example.json config\api_keys.json
 ```
 
-## Seguridad de las API keys
+Después, rellena `config/api_keys.json` con tu usuario y contraseña de Copernicus y, si usas Euskalmet,
+con tu email. La clave privada de Euskalmet va en `config/euskalmet/privateKey.pem`. Por último abre el
+proyecto con `code .` (VS Code) o `jupyter lab` y ejecuta los notebooks en orden.
 
-- Las claves solo están en `config/api_keys.json`, que está en `.gitignore` y nunca se sube.
-- En el repositorio solo está la plantilla `config/api_keys.example.json`, con los valores vacíos.
-- Los notebooks leen las claves de ese fichero y nunca las escriben ni las imprimen:
+## Seguridad de las claves
 
-```python
-import json
-with open("../config/api_keys.json", encoding="utf-8") as f:
-    claves = json.load(f)
-clave = claves["euskalmet"]
-```
+Las claves solo viven en tu ordenador. `config/api_keys.json`, la carpeta `config/euskalmet/` y cualquier
+fichero `.pem` están en `.gitignore`, así que nunca se suben a GitHub, y los notebooks las leen sin
+mostrarlas ni imprimirlas. En el repositorio solo está la plantilla `config/api_keys.example.json`, con los
+valores vacíos.
+
+## Estado y próximos pasos
+
+- [x] Estructura del repositorio y gestión segura de claves
+- [x] Descarga, limpieza y análisis del oleaje (2015-2025)
+- [x] Comparativa de modelos de previsión
+- [x] Viento, marea y tabla unificada (notebooks 03 y 04)
+- [ ] Descargar las estaciones de Euskalmet (notebook 03, falta ejecutarlo con tus claves)
+- [ ] Calibrar las ventanas de exposición de cada spot
+- [ ] Entrenar y evaluar el modelo (altura en rompiente y nota de 1 a 5)
+- [ ] Validar con boyas y estaciones de Euskalmet
+- [ ] Mini web demo con la previsión de 7 días
