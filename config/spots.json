@@ -1,0 +1,41 @@
+{
+ "_nota": "Coordenadas y ventanas iniciales aproximadas. Se calibran en el notebook de ventanas de exposición. Direcciones en grados, de donde viene el swell (0 = N, 315 = NO).",
+ "spots": {
+  "lekeitio": {
+   "nombre": "Lekeitio",
+   "lat": 43.366,
+   "lon": -2.503,
+   "orientacion_costa": 20,
+   "ventana_centro": 0,
+   "ventana_apertura": 40,
+   "caida": 30,
+   "atenuacion_min": 0.05,
+   "protegido": true,
+   "comentario": "Bahía protegida por la isla de San Nicolás y el cabo. Entra mucho menos swell."
+  },
+  "laga": {
+   "nombre": "Laga",
+   "lat": 43.414,
+   "lon": -2.652,
+   "orientacion_costa": 340,
+   "ventana_centro": 330,
+   "ventana_apertura": 100,
+   "caida": 60,
+   "atenuacion_min": 0.2,
+   "protegido": false,
+   "comentario": "Playa abierta al NO y N. Recoge casi todo el swell."
+  },
+  "mundaka": {
+   "nombre": "Mundaka",
+   "lat": 43.408,
+   "lon": -2.698,
+   "orientacion_costa": 330,
+   "ventana_centro": 315,
+   "ventana_apertura": 50,
+   "caida": 40,
+   "atenuacion_min": 0.1,
+   "protegido": false,
+   "comentario": "Izquierda de desembocadura. Necesita swell del NO con periodo largo y marea adecuada."
+  }
+ }
+}

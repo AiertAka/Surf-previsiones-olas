@@ -1,0 +1,6 @@
+{
+ "_instrucciones": "Copia este fichero como config/api_keys.json y rellena tus claves. api_keys.json no se sube a GitHub.",
+ "copernicus_usuario": "",
+ "copernicus_password": "",
+ "euskalmet": ""
+}

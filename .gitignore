@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------- Proyecto surf ----------------
+# API keys: NUNCA se suben
+config/api_keys.json
+
+# Datos y modelos generados (pesan mucho y se regeneran con los notebooks)
+datos/originales/*
+datos/transformados/*
+modelos/*
+!datos/originales/.gitkeep
+!datos/transformados/.gitkeep
+!modelos/.gitkeep
+.DS_Store
