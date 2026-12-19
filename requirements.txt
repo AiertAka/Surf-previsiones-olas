@@ -1,6 +1,8 @@
 jupyterlab
 numpy
 pandas
+xarray
+netCDF4
 requests
 matplotlib
 scikit-learn
