@@ -1,0 +1,7 @@
+* text=auto
+*.ipynb text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.nc binary
+*.parquet binary
+*.png binary
