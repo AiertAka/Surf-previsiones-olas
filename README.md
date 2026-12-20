@@ -103,5 +103,5 @@ valores vacíos.
 - [ ] Coordenadas exactas, rangos y marea de Ogella (ahora son provisionales)
 - [ ] Validar con medidas reales (Euskalmet no tiene boyas activas junto a los spots)
 - [x] Previsión de 7 días por spot (notebook 09)
-- [ ] Corrección con boyas en tiempo real (notebook 10, falta ejecutarlo con tu cuenta)
+- [x] Corrección con boyas en tiempo real (notebook 10)
 - [ ] Mini web demo con la previsión de 7 días
