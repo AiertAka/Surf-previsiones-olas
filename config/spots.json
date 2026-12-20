@@ -72,11 +72,11 @@
    "atenuacion_min": 0.2,
    "marea": "todas",
    "protegido": false,
-   "comentario": "Playa de Ogella (Ispaster), entre Lekeitio y Laga. Coordenadas del pico dadas por el usuario (43°22'28.6\"N 2°32'47.2\"W). Rangos de 'surf' provisionales.",
+   "comentario": "Playa de Ogella (Ispaster), entre Lekeitio y Laga. Coordenadas del pico dadas por el usuario (43°22'28.6\"N 2°32'47.2\"W). Rangos de 'surf' del usuario; la marea está por confirmar.",
    "surf": {
-    "prevision_min_m": 1.0,
-    "prevision_ideal_min_m": 1.5,
-    "prevision_ideal_max_m": 2.2,
+    "prevision_min_m": 1.5,
+    "prevision_ideal_min_m": 2.0,
+    "prevision_ideal_max_m": 2.5,
     "prevision_max_m": 3.0,
     "periodo_bueno_s": 14
    }
