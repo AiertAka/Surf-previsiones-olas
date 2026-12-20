@@ -2,7 +2,7 @@
   color-scheme: light dark;
   --mar: #0b2e35;          /* fondo profundo */
   --espuma: #e9f6f1;
-  --bengala: #ff5a36;      /* acento: neopreno, boya, faro */
+  --acento: #7b2ff7;       /* el morado de la nota 5 */
   --fondo: light-dark(#f7f5f0, #0d1f23);
   --papel: light-dark(#ffffff, #12292e);
   --tinta: light-dark(#10262b, #e6efec);
@@ -28,7 +28,7 @@ h1, h2, h3 { font-family: var(--titulos); line-height: 1.05; margin: 0; font-wei
 code { background: var(--cabecera-tabla); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
 .oculto { display: none !important; }
 button { font: inherit; color: inherit; }
-:focus-visible { outline: 3px solid var(--bengala); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
 
 /* ---------- Portada ---------- */
 .portada {
@@ -60,7 +60,7 @@ button { font: inherit; color: inherit; }
   display: block; font-family: var(--titulos); font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; line-height: 1;
 }
 .cifra span { font-size: 14px; color: #bfe0da; }
-.cifra.destacada b { color: #ffb08f; }
+.cifra.destacada b { color: #c9a7ff; }
 .actualizada { margin: 18px 0 0; font-size: 14px; color: #a9d9d2; }
 
 /* ---------- Barra de picos ---------- */
@@ -69,14 +69,13 @@ button { font: inherit; color: inherit; }
   display: flex; gap: 2px; overflow-x: auto;
   background: var(--mar);
   padding: 0 max(5vw, 16px);
-  border-bottom: 3px solid var(--bengala);
 }
 .picos button {
   flex: none; border: 0; background: transparent; color: #b9d8d3; cursor: pointer;
   font-family: var(--titulos); font-size: 19px; font-weight: 600; padding: 12px 16px; min-height: 48px;
 }
 .picos button:hover { color: #fff; }
-.picos button.activo { background: var(--bengala); color: #fff; }
+.picos button.activo { background: var(--fondo); color: var(--tinta); border-radius: 8px 8px 0 0; }
 
 /* ---------- Secciones ---------- */
 main { padding: clamp(24px, 3vw, 44px) max(5vw, 16px) 8px; max-width: 1400px; margin: 0 auto; }
@@ -98,7 +97,7 @@ table.semana th.pico button {
   background: none; border: 0; cursor: pointer; padding: 6px 0;
   font-family: var(--titulos); font-size: 22px; font-weight: 700; color: var(--tinta);
 }
-table.semana th.pico button:hover { color: var(--bengala); }
+table.semana th.pico button:hover { color: var(--acento); }
 .casilla-nota {
   min-width: 96px; height: 76px; border-radius: 8px; text-align: center; cursor: pointer; padding: 6px 4px;
   transition: transform .12s ease;
@@ -132,7 +131,7 @@ table.semana th.pico button:hover { color: var(--bengala); }
   font-family: var(--titulos); font-size: 34px; font-weight: 800; line-height: 1.1;
 }
 .dia-btn .det { display: block; font-size: 13px; color: var(--suave); white-space: nowrap; }
-.dia-btn:hover .nombre { color: var(--bengala); }
+.dia-btn:hover .nombre { color: var(--acento); }
 
 /* Controles */
 .controles { display: flex; gap: 12px 28px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
@@ -145,7 +144,7 @@ table.semana th.pico button:hover { color: var(--bengala); }
 .selector button:last-of-type { border-radius: 0 8px 8px 0; border-left: 0; }
 .selector button.activo { background: var(--mar); border-color: var(--mar); color: #fff; }
 .casilla { display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px; }
-.casilla input { width: 18px; height: 18px; accent-color: var(--bengala); }
+.casilla input { width: 18px; height: 18px; accent-color: var(--acento); }
 
 /* Tabla por horas */
 .tabla-horas { background: var(--papel); border-radius: 10px; box-shadow: 0 1px 0 var(--raya), 0 10px 30px -18px rgba(11, 46, 53, .35); }
@@ -191,14 +190,6 @@ table.horas tr.separa > * { border-top: 1px solid var(--raya); }
 .leyenda > span:first-child { margin-right: 6px; color: #e3f1ee; font-weight: 600; }
 .muestra { padding: 4px 10px; border-radius: 6px; font-weight: 600; font-size: 14px; }
 
-/* Fotos */
-.fotos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
-.fotos figure { margin: 0; }
-.fotos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
-.fotos figure:first-child img { object-position: 50% 62%; }
-.fotos figure:last-child img { object-position: 50% 55%; }
-.fotos figcaption { margin-top: 8px; font-size: 14px; color: var(--suave); }
-
 @media (max-width: 860px) {
   .ficha { grid-template-columns: minmax(0, 1fr); }
   .dias { display: flex; overflow-x: auto; }
@@ -207,7 +198,6 @@ table.horas tr.separa > * { border-top: 1px solid var(--raya); }
 @media (max-width: 600px) {
   .portada { min-height: 540px; }
   .portada::after { background: linear-gradient(180deg, rgba(8, 28, 34, .85) 0%, rgba(8, 28, 34, .6) 55%, rgba(8, 28, 34, .2) 100%); }
-  .fotos { grid-template-columns: minmax(0, 1fr); }
   .portada-texto { padding-top: 26px; }
   table.horas th.fila { min-width: 112px; padding: 6px 8px; }
   table.horas th.fila small { display: none; }

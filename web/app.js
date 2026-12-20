@@ -70,14 +70,14 @@
   // Altura: del agua clara de la orilla al azul profundo de mar abierto
   const PALETA_OLA = [[0, [238, 247, 244]], [0.5, [200, 232, 226]], [1, [138, 205, 199]], [1.5, [76, 168, 176]],
     [2.5, [33, 112, 138]], [3.5, [21, 66, 98]], [5, [28, 30, 70]]];
-  // Periodo: de arena (mar de viento) a violeta (mar de fondo largo)
-  const PALETA_PERIODO = [[4, [247, 244, 236]], [8, [236, 229, 212]], [11, [216, 208, 232]], [14, [172, 152, 222]],
-    [17, [124, 98, 198]], [20, [86, 58, 162]]];
+  // Periodo: de gris claro (mar de viento) a pizarra (mar de fondo largo)
+  const PALETA_PERIODO = [[4, [248, 248, 248]], [8, [228, 232, 236]], [11, [198, 208, 218]], [14, [152, 168, 186]],
+    [17, [102, 120, 142]], [20, [62, 78, 100]]];
   // Viento (km/h): calma blanca, brisa verde agua, luego amarillo, naranja y rojo
   const PALETA_VIENTO = [[0, [255, 255, 255]], [8, [222, 244, 236]], [15, [164, 222, 200]], [22, [246, 226, 120]],
     [30, [255, 178, 92]], [40, [246, 104, 70]], [55, [206, 44, 92]], [75, [128, 32, 120]]];
-  // Nota: de mar plano (gris verdoso) a sesión buena (naranja bengala)
-  const COLOR_NOTA = { 1: [216, 222, 219], 2: [170, 216, 207], 3: [72, 182, 168], 4: [255, 178, 96], 5: [255, 90, 54] };
+  // Nota: de mar plano (gris) a sesión épica (morado)
+  const COLOR_NOTA = { 1: [216, 222, 219], 2: [176, 222, 212], 3: [76, 192, 166], 4: [38, 130, 240], 5: [123, 47, 247] };
 
   function viento(ms) {
     if (ms === null || ms === undefined) return null;
@@ -400,9 +400,9 @@
     // Tamaño ideal del pico
     nuevo("rect", {
       x: izq, width: ancho - izq - der, y: yOla(s.rompiente_ideal_m[1]),
-      height: yOla(s.rompiente_ideal_m[0]) - yOla(s.rompiente_ideal_m[1]), fill: "#ff5a36", opacity: 0.2,
+      height: yOla(s.rompiente_ideal_m[0]) - yOla(s.rompiente_ideal_m[1]), fill: "#7b2ff7", opacity: 0.14,
     });
-    nuevo("text", { x: ancho - der - 4, y: yOla(s.rompiente_ideal_m[1]) - 5, "text-anchor": "end", fill: "#d6461f" }, "tamaño ideal");
+    nuevo("text", { x: ancho - der - 4, y: yOla(s.rompiente_ideal_m[1]) - 5, "text-anchor": "end", fill: "#6a28d9" }, "tamaño ideal");
 
     // Días
     horas.forEach((h) => {
