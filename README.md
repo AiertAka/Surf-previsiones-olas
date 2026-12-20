@@ -1,7 +1,7 @@
 # Surf previsiones olas
 
-Modelos de previsión de surf para cuatro spots de Bizkaia (**Lekeitio, Laga (Peñón y La Sponga) y Mundaka**) y una mini web
-demo. El objetivo es que el mismo método sirva después para cualquier otro spot.
+Modelos de previsión de surf para cuatro spots de Bizkaia (**Lekeitio, Laga (Peñón y La Sponga) y Mundaka**), más
+**Ogella** como spot de prueba para comprobar cómo se añade uno nuevo, y una mini web demo. El objetivo es que el mismo método sirva después para cualquier otro spot.
 
 ## La idea
 
@@ -24,6 +24,10 @@ Windguru, Surfline y Puertos del Estado y dónde encaja este proyecto.
 |---|---|---|---|
 | Oleaje horario (altura, periodo, dirección, swell y mar de viento) | Copernicus Marine, reanálisis `IBI_MULTIYEAR_WAV_005_006` (malla de ~3 km) | 2015-2025 | Cuenta gratuita de Copernicus |
 | Viento horario | Open-Meteo Historical API (reanálisis) | 2015-2025 | No |
+| Oleaje del Atlántico (4 puntos, a 250-1.850 km) | Open-Meteo Marine API, reanálisis ERA5 de oleaje del ECMWF (malla de 0,5°) | 2015-2025 | No |
+| Previsión de oleaje | Copernicus `IBI_ANALYSISFORECAST_WAV_005_005` (o Météo-France MFWAM global vía Open-Meteo) | Próximos 7 días | Cuenta de Copernicus (o no) |
+| Previsión de viento | Open-Meteo Forecast API | Próximos 7 días | No |
+| Boyas de oleaje | Copernicus `INSITU_IBI_PHYBGCWAV_DISCRETE_MYNRT_013_033` (Puertos del Estado, Météo-France) | Histórico y última hora | Cuenta de Copernicus |
 | Marea | Mareógrafo de Bilbao de Puertos del Estado, con predicción armónica (UTide) | Medido 2023; calculado 2015-2026 | No |
 | Viento medido en la costa | API de Euskalmet | Para validar | Claves de Euskalmet |
 
@@ -58,6 +62,10 @@ Se ejecutan en orden. Cada uno explica en texto qué hace cada paso y por qué.
 | `04_union_oleaje_viento_marea` | Calcula la marea de cualquier fecha, clasifica el viento según cada playa y lo une todo en una tabla |
 | `05_calibrar_ventanas_exposicion` | Mide con datos qué fracción del swell de mar abierto llega a cada spot según su dirección y ajusta su ventana de exposición |
 | `06_altura_rompiente_y_nota` | Calcula el swell que llega a cada spot, la altura de la ola al romper y una nota de 1 a 5 con reglas por spot, y la compara con una previsión sin protección ni marea |
+| `07_modelos_aprendizaje_automatico` | Entrena y compara modelos de scikit-learn (lineal, Ridge, k vecinos, bosque aleatorio, gradient boosting, red neuronal y un híbrido con la física), con y sin contexto temporal, frente a líneas base, con separación temporal y validación cruzada; mide cuánto histórico necesita un spot nuevo (Ogella) |
+| `08_prevision_series_temporales` | Prevé el swell de las próximas 1 a 72 horas con modelos de series temporales (persistencia, climatología, Holt, autorregresivo, SARIMAX, análogos, bosque aleatorio, gradient boosting, red neuronal y un conjunto), añade el oleaje de cuatro puntos del Atlántico para ver venir el swell y explica cómo se prevé de verdad un temporal |
+| `09_prevision_7_dias` | Descarga la previsión de oleaje (Copernicus, o Open-Meteo sin clave), viento y marea de los próximos 7 días, la traduce a cada spot y da la nota hora a hora y el mejor momento de cada día; guarda un JSON para la web |
+| `10_boyas_correccion_tiempo_real` | Busca las boyas de oleaje del golfo de Bizkaia, mide cuánto dura el error del modelo y calcula la corrección de ahora con las últimas medidas, que aplica el notebook 09 |
 
 ## Puesta en marcha (Windows, PowerShell)
 
@@ -90,5 +98,10 @@ valores vacíos.
 - [ ] Descargar las estaciones de Euskalmet (notebook 03, falta ejecutarlo con tus claves)
 - [x] Calibrar las ventanas de exposición de cada spot
 - [x] Altura en rompiente (fórmula de rotura) y nota de 1 a 5 con reglas por spot
-- [ ] Validar con boyas y estaciones de Euskalmet
+- [x] Comparar modelos de aprendizaje automático con la ventana física (notebook 07)
+- [x] Previsión con series temporales y curva de aprendizaje de un spot nuevo (notebooks 07 y 08)
+- [ ] Coordenadas exactas, rangos y marea de Ogella (ahora son provisionales)
+- [ ] Validar con medidas reales (Euskalmet no tiene boyas activas junto a los spots)
+- [x] Previsión de 7 días por spot (notebook 09)
+- [x] Corrección con boyas en tiempo real (notebook 10)
 - [ ] Mini web demo con la previsión de 7 días

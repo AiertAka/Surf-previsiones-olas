@@ -61,6 +61,26 @@
     "periodo_bueno_s": 14
    }
   },
+  "ogella": {
+   "nombre": "Ogella",
+   "lat": 43.374611,
+   "lon": -2.546444,
+   "orientacion_costa": 0,
+   "ventana_centro": 330,
+   "ventana_apertura": 60,
+   "caida": 50,
+   "atenuacion_min": 0.2,
+   "marea": "baja_si_pequeno",
+   "protegido": false,
+   "comentario": "Playa de Ogella (Ispaster), entre Lekeitio y Laga. Coordenadas del pico dadas por el usuario (43°22'28.6\"N 2°32'47.2\"W). Rangos de 'surf' del usuario. Con buen oleaje funciona con todas las mareas; si es pequeño, mejor con marea baja con algo de agua, como Mundaka.",
+   "surf": {
+    "prevision_min_m": 1.2,
+    "prevision_ideal_min_m": 2.0,
+    "prevision_ideal_max_m": 2.5,
+    "prevision_max_m": 3.0,
+    "periodo_bueno_s": 14
+   }
+  },
   "mundaka": {
    "nombre": "Mundaka",
    "lat": 43.409773,
@@ -70,7 +90,7 @@
    "ventana_apertura": 50,
    "caida": 40,
    "atenuacion_min": 0.1,
-   "marea": "todas",
+   "marea": "baja_si_pequeno",
    "protegido": false,
    "comentario": "Izquierda de desembocadura. Necesita swell del NO con periodo largo y marea adecuada.",
    "surf": {
