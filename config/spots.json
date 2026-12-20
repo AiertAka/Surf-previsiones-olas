@@ -63,8 +63,8 @@
   },
   "ogella": {
    "nombre": "Ogella",
-   "lat": 43.3729,
-   "lon": -2.5444,
+   "lat": 43.374611,
+   "lon": -2.546444,
    "orientacion_costa": 0,
    "ventana_centro": 330,
    "ventana_apertura": 60,
@@ -72,7 +72,7 @@
    "atenuacion_min": 0.2,
    "marea": "todas",
    "protegido": false,
-   "comentario": "Playa de Ogella (Ispaster), entre Lekeitio y Laga. Coordenadas de la playa, provisionales hasta tener las del pico. Rangos de 'surf' provisionales.",
+   "comentario": "Playa de Ogella (Ispaster), entre Lekeitio y Laga. Coordenadas del pico dadas por el usuario (43°22'28.6\"N 2°32'47.2\"W). Rangos de 'surf' provisionales.",
    "surf": {
     "prevision_min_m": 1.0,
     "prevision_ideal_min_m": 1.5,
