@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olas de Bizkaia</title>
+  <meta name="claude:search" content="Mini web local de previsión de surf para picos de Bizkaia. Resumen semanal con la nota de cada día y tabla por horas con olas, periodo, viento y marea, al estilo de las webs de previsión de surf.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="portada">
+    <img class="foto-portada" src="img/portada.jpg" alt="Series de olas al amanecer vistas desde el mirador entre pinos">
+
+    <div class="portada-texto">
+      <p class="lugar">Mundaka · Laga · Ogella · Lekeitio</p>
+      <h1>Olas de Bizkaia</h1>
+      <p class="titular" id="titular">Previsión de surf para los próximos 7 días.</p>
+      <div class="cifras" id="cifras"></div>
+      <p class="actualizada" id="actualizada"></p>
+    </div>
+  </header>
+
+  <nav class="picos" id="pestanas" aria-label="Picos"></nav>
+
+  <main>
+    <section id="vista-resumen" class="vista">
+      <div class="encabezado">
+        <h2>La semana, pico a pico</h2>
+        <p>Nota de la mejor hora con luz de cada día, con la hora y la altura al romper. Toca una casilla para ver ese día hora a hora.</p>
+      </div>
+      <div class="desliza"><table class="semana" id="tabla-resumen"></table></div>
+    </section>
+
+    <section id="vista-spot" class="vista oculto">
+      <div class="ficha">
+        <div class="ficha-texto">
+          <h2 id="spot-nombre"></h2>
+          <p id="spot-comentario"></p>
+        </div>
+        <dl class="ficha-datos" id="spot-datos"></dl>
+      </div>
+
+      <div class="dias" id="tarjetas-dias"></div>
+
+      <div class="controles">
+        <div class="selector" role="group" aria-label="Intervalo">
+          <span>Cada</span>
+          <button type="button" id="paso-1" data-paso="1">1 h</button>
+          <button type="button" id="paso-3" data-paso="3" class="activo">3 h</button>
+        </div>
+        <div class="selector" role="group" aria-label="Unidades de viento">
+          <span>Viento</span>
+          <button type="button" id="unidad-kmh" data-unidad="kmh" class="activo">km/h</button>
+          <button type="button" id="unidad-kn" data-unidad="kn">nudos</button>
+        </div>
+        <label class="casilla"><input type="checkbox" id="solo-luz" checked> Solo horas con luz</label>
+      </div>
+
+      <div class="desliza tabla-horas"><table class="horas" id="tabla-horas"></table></div>
+
+      <div class="encabezado">
+        <h3>Altura al romper y marea</h3>
+        <p>La franja clara marca el tamaño ideal del pico. Las noches van en gris.</p>
+      </div>
+      <div class="grafica" id="grafica"></div>
+    </section>
+
+    <section id="sin-datos" class="vista oculto">
+      <div class="encabezado">
+        <h2>Todavía no hay previsión</h2>
+        <p>La web lee <code>web/datos/prevision.js</code>, que se crea al ejecutar el notebook
+          <code>09_prevision_7_dias.ipynb</code>. Ejecútalo y vuelve a cargar esta página.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="leyenda" id="leyenda"></div>
+    <p>Oleaje: previsión IBI de Copernicus Marine, o Météo-France a través de Open-Meteo. Viento: Open-Meteo. Marea:
+      armónicos del mareógrafo de Bilbao (Puertos del Estado). El paso del mar abierto a cada pico, la altura al romper
+      y la nota salen de los modelos de este proyecto. Es una previsión experimental.</p>
+  </footer>
+
+  <script src="datos/prevision.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
