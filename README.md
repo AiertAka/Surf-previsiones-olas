@@ -24,6 +24,7 @@ Windguru, Surfline y Puertos del Estado y dónde encaja este proyecto.
 |---|---|---|---|
 | Oleaje horario (altura, periodo, dirección, swell y mar de viento) | Copernicus Marine, reanálisis `IBI_MULTIYEAR_WAV_005_006` (malla de ~3 km) | 2015-2025 | Cuenta gratuita de Copernicus |
 | Viento horario | Open-Meteo Historical API (reanálisis) | 2015-2025 | No |
+| Oleaje del Atlántico (4 puntos, a 250-1.850 km) | Open-Meteo Marine API, reanálisis ERA5 de oleaje del ECMWF (malla de 0,5°) | 2015-2025 | No |
 | Marea | Mareógrafo de Bilbao de Puertos del Estado, con predicción armónica (UTide) | Medido 2023; calculado 2015-2026 | No |
 | Viento medido en la costa | API de Euskalmet | Para validar | Claves de Euskalmet |
 
@@ -59,7 +60,7 @@ Se ejecutan en orden. Cada uno explica en texto qué hace cada paso y por qué.
 | `05_calibrar_ventanas_exposicion` | Mide con datos qué fracción del swell de mar abierto llega a cada spot según su dirección y ajusta su ventana de exposición |
 | `06_altura_rompiente_y_nota` | Calcula el swell que llega a cada spot, la altura de la ola al romper y una nota de 1 a 5 con reglas por spot, y la compara con una previsión sin protección ni marea |
 | `07_modelos_aprendizaje_automatico` | Entrena y compara modelos de scikit-learn (lineal, Ridge, k vecinos, bosque aleatorio, gradient boosting, red neuronal y un híbrido con la física), con y sin contexto temporal, frente a líneas base, con separación temporal y validación cruzada; mide cuánto histórico necesita un spot nuevo (Ogella) |
-| `08_prevision_series_temporales` | Prevé el swell de las próximas 1 a 72 horas solo con el pasado de la serie (persistencia, climatología, autorregresivo, SARIMAX, gradient boosting y red neuronal con retardos) y mide hasta qué horizonte sirven |
+| `08_prevision_series_temporales` | Prevé el swell de las próximas 1 a 72 horas con modelos de series temporales (persistencia, climatología, Holt, autorregresivo, SARIMAX, análogos, bosque aleatorio, gradient boosting, red neuronal y un conjunto), añade el oleaje de cuatro puntos del Atlántico para ver venir el swell y explica cómo se prevé de verdad un temporal |
 
 ## Puesta en marcha (Windows, PowerShell)
 
