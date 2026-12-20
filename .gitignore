@@ -239,3 +239,7 @@ modelos/*
 !datos/transformados/.gitkeep
 !modelos/.gitkeep
 .DS_Store
+
+# Datos de la mini web (los genera el notebook 09)
+web/datos/*
+!web/datos/.gitkeep

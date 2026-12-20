@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Previsión de surf · Bizkaia</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M2 26c6 0 7-6 13-6s7 6 13 6 6-4 10-4v14H2z" fill="#0b6e99"/>
+        <path d="M2 20c5 0 6-8 13-8 5 0 7 4 7 7-2-2-6-2-7 1 3 0 5 2 5 4-4 0-6-4-10-4-3 0-4 2-8 2z" fill="#2aa7d6"/>
+      </svg>
+      <div>
+        <h1>Previsión de surf</h1>
+        <p class="sub">Costa de Bizkaia · 7 días · modelo propio sobre datos de Copernicus y Open-Meteo</p>
+      </div>
+    </div>
+    <div class="info-prevision" id="info-prevision"></div>
+  </header>
+
+  <nav class="pestanas" id="pestanas" aria-label="Spots"></nav>
+
+  <main id="contenido">
+    <section id="vista-resumen" class="vista">
+      <h2>Mejor momento de cada día</h2>
+      <p class="ayuda">Nota de 1 a 5 de la mejor hora con luz de cada día. Pulsa una casilla para ver el detalle por horas.</p>
+      <div class="tabla-scroll"><table class="resumen" id="tabla-resumen"></table></div>
+    </section>
+
+    <section id="vista-spot" class="vista oculto">
+      <div class="ficha">
+        <div>
+          <h2 id="spot-nombre"></h2>
+          <p class="comentario" id="spot-comentario"></p>
+        </div>
+        <ul class="datos-spot" id="spot-datos"></ul>
+      </div>
+
+      <div class="dias" id="tarjetas-dias"></div>
+
+      <div class="controles">
+        <div class="grupo" role="group" aria-label="Intervalo">
+          <span>Cada</span>
+          <button type="button" data-paso="1">1 h</button>
+          <button type="button" data-paso="3" class="activo">3 h</button>
+        </div>
+        <div class="grupo" role="group" aria-label="Unidades de viento">
+          <span>Viento en</span>
+          <button type="button" data-unidad="kmh" class="activo">km/h</button>
+          <button type="button" data-unidad="kn">nudos</button>
+        </div>
+        <label class="casilla"><input type="checkbox" id="solo-luz" checked> Solo horas con luz</label>
+      </div>
+
+      <div class="tabla-scroll"><table class="horas" id="tabla-horas"></table></div>
+
+      <h3>Altura al romper y marea</h3>
+      <div class="grafica" id="grafica"></div>
+    </section>
+
+    <section id="sin-datos" class="vista oculto">
+      <h2>Todavía no hay previsión</h2>
+      <p>La web lee el fichero <code>web/datos/prevision.js</code>, que se crea al ejecutar el notebook
+        <code>09_prevision_7_dias.ipynb</code>. Ejecútalo y vuelve a cargar esta página.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="leyenda" id="leyenda"></div>
+    <p>Oleaje: previsión IBI de Copernicus Marine (o Météo-France vía Open-Meteo). Viento: Open-Meteo. Marea: armónicos del
+      mareógrafo de Bilbao (Puertos del Estado). La traducción al spot, la altura al romper y la nota son del modelo
+      de este proyecto: es una previsión experimental.</p>
+  </footer>
+
+  <script src="datos/prevision.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

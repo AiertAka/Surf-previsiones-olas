@@ -45,7 +45,7 @@ docs/                     documentación (comparativa de modelos de previsión)
 notebooks/                todo el trabajo, en notebooks explicados paso a paso
 modelos/                  modelos entrenados
 resultados/figuras/       gráficos que generan los notebooks
-web/                      mini web demo
+web/                      mini web local con la previsión (se abre con doble clic en index.html)
 ```
 
 `datos/` y `modelos/` no se suben a GitHub porque pesan mucho y se regeneran ejecutando los notebooks.
@@ -64,8 +64,17 @@ Se ejecutan en orden. Cada uno explica en texto qué hace cada paso y por qué.
 | `06_altura_rompiente_y_nota` | Calcula el swell que llega a cada spot, la altura de la ola al romper y una nota de 1 a 5 con reglas por spot, y la compara con una previsión sin protección ni marea |
 | `07_modelos_aprendizaje_automatico` | Entrena y compara modelos de scikit-learn (lineal, Ridge, k vecinos, bosque aleatorio, gradient boosting, red neuronal y un híbrido con la física), con y sin contexto temporal, frente a líneas base, con separación temporal y validación cruzada; mide cuánto histórico necesita un spot nuevo (Ogella) |
 | `08_prevision_series_temporales` | Prevé el swell de las próximas 1 a 72 horas con modelos de series temporales (persistencia, climatología, Holt, autorregresivo, SARIMAX, análogos, bosque aleatorio, gradient boosting, red neuronal y un conjunto), añade el oleaje de cuatro puntos del Atlántico para ver venir el swell y explica cómo se prevé de verdad un temporal |
-| `09_prevision_7_dias` | Descarga la previsión de oleaje (Copernicus, o Open-Meteo sin clave), viento y marea de los próximos 7 días, la traduce a cada spot y da la nota hora a hora y el mejor momento de cada día; guarda un JSON para la web |
+| `09_prevision_7_dias` | Descarga la previsión de oleaje (Copernicus, o Open-Meteo sin clave), viento y marea de los próximos 7 días, la traduce a cada spot y da la nota hora a hora y el mejor momento de cada día; guarda un JSON y los datos de la mini web |
 | `10_boyas_correccion_tiempo_real` | Busca las boyas de oleaje del golfo de Bizkaia, mide cuánto dura el error del modelo y calcula la corrección de ahora con las últimas medidas, que aplica el notebook 09 |
+
+## Mini web
+
+La carpeta `web/` tiene una página local, sin servidor ni publicación: `index.html`, `estilos.css` y `app.js`.
+El notebook 09 escribe la previsión en `web/datos/prevision.js` cada vez que se ejecuta, y basta con abrir
+`web/index.html` en el navegador (doble clic) o recargarla. Tiene un resumen con la mejor nota de cada día en
+todos los spots y, para cada spot, una tabla por horas con la nota, la ola al romper, el swell, el periodo y su
+dirección, el viento con rachas y si es terral, y la marea, más una gráfica de la semana. Los datos de
+`web/datos/` no se suben a GitHub porque cambian con cada previsión.
 
 ## Puesta en marcha (Windows, PowerShell)
 
@@ -100,8 +109,8 @@ valores vacíos.
 - [x] Altura en rompiente (fórmula de rotura) y nota de 1 a 5 con reglas por spot
 - [x] Comparar modelos de aprendizaje automático con la ventana física (notebook 07)
 - [x] Previsión con series temporales y curva de aprendizaje de un spot nuevo (notebooks 07 y 08)
-- [ ] Coordenadas exactas, rangos y marea de Ogella (ahora son provisionales)
+- [x] Coordenadas exactas, rangos y marea de Ogella
 - [ ] Validar con medidas reales (Euskalmet no tiene boyas activas junto a los spots)
 - [x] Previsión de 7 días por spot (notebook 09)
 - [x] Corrección con boyas en tiempo real (notebook 10)
-- [ ] Mini web demo con la previsión de 7 días
+- [x] Mini web local con la previsión de 7 días
