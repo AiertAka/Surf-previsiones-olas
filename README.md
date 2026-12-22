@@ -14,7 +14,7 @@ pequeña web local.
 
 Las webs de previsión dan la altura, el periodo y la dirección de las olas **en mar abierto**. Pero esa
 cifra no se traduce igual en todos los picos. Lekeitio está protegido por la isla de San Nicolás y el cabo,
-y con swell del oeste apenas recibe una parte del oleaje. Laga, abierto al noroeste, recoge casi todo. La
+y con swell del oeste apenas recibe una parte del oleaje. Laga, abierto al noroeste, recibe bastante más. La
 Sponga solo funciona en bajamar, y un mismo viento puede ser terral en un pico y de mar en el de al lado.
 
 El proyecto tiene tres objetivos:
@@ -53,9 +53,9 @@ Boya (corrección)    ─┘                                                  vi
 
 | Qué se midió | Resultado |
 |---|---|
-| Ventana calibrada frente a porcentaje fijo por pico | Entre un 27 y un 38 % menos de error (0,095 a 0,11 m) |
+| Ventana calibrada frente a porcentaje fijo por pico | Entre un 27 y un 38 % menos de error (0,10 a 0,11 m) |
 | Mejor modelo de aprendizaje automático (red neuronal + contexto) | RMSE 0,067 m frente a 0,098 m de la ventana; R² 0,987 |
-| Pico nuevo (Ogella) sin datos propios / con un mes | 0,120 m / 0,089 m |
+| Pico nuevo (Ogella) sin datos propios / con un mes | 0,12 m / 0,089 m |
 | Series temporales en Laga a 24 h, solo con el pico / con el Atlántico | 0,46 m / 0,26 m |
 | Corrección con la boya de Bilbao-Vizcaya | Un 45 % menos de error a 1 h, un 22 % a 6 h y un 17 % a 24 h |
 | Previsión genérica sin protección ni marea en Lekeitio | El 33 % de sus "días buenos" tiene en realidad nota de 2 o menos |
