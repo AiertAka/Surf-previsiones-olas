@@ -244,9 +244,16 @@
     });
   }
 
+  // La mejor hora de cada día (la del resumen) se enseña siempre, aunque no caiga en el intervalo elegido
+  function mejoresHoras(s) {
+    return new Set(s.dias.map((d) => `${d.dia}T${d.hora}`));
+  }
+
   function horasVisibles(s) {
+    const mejores = mejoresHoras(s);
     return s.horas.filter((h) => {
       const f = partirFecha(h.hora_local);
+      if (mejores.has(h.hora_local)) return true;
       if (estado.soloLuz && !h.con_luz) return false;
       return f.hora % estado.paso === 0;
     });
@@ -256,6 +263,7 @@
     const tabla = document.getElementById("tabla-horas");
     tabla.textContent = "";
     const horas = horasVisibles(s);
+    const mejores = mejoresHoras(s);
     const unidad = estado.unidad === "kn" ? "nudos" : "km/h";
 
     // Fila de días (celdas que abarcan todas las horas del día)
@@ -320,6 +328,10 @@
       let diaAnterior = null;
       horas.forEach((h) => {
         const td = el("td", f.clase || "");
+        if (mejores.has(h.hora_local)) {
+          td.classList.add("mejor");
+          if (f.clase === "hora") td.title = "Mejor hora del día";
+        }
         if (!h.con_luz && f.clase !== "nota") td.classList.add("noche");
         const d = h.hora_local.slice(0, 10);
         if (diaAnterior !== null && d !== diaAnterior) td.classList.add("inicio-dia");
