@@ -58,7 +58,7 @@ Boya (corrección)    ─┘                                                  vi
 | Pico nuevo (Ogella) sin datos propios / con un mes | 0,120 m / 0,089 m |
 | Series temporales en Laga a 24 h, solo con el pico / con el Atlántico | 0,46 m / 0,26 m |
 | Corrección con la boya de Bilbao-Vizcaya | Un 45 % menos de error a 1 h, un 22 % a 6 h y un 17 % a 24 h |
-| Previsión genérica sin protección ni marea en Lekeitio | El 27 % de sus "días buenos" tiene en realidad nota de 2 o menos |
+| Previsión genérica sin protección ni marea en Lekeitio | El 32 % de sus "días buenos" tiene en realidad nota de 2 o menos |
 
 ## Limitaciones
 

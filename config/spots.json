@@ -16,8 +16,8 @@
    "surf": {
     "prevision_min_m": 1.5,
     "prevision_ideal_min_m": 2.0,
-    "prevision_ideal_max_m": 2.5,
-    "prevision_max_m": 3.5,
+    "prevision_ideal_max_m": 3.0,
+    "prevision_max_m": 4.5,
     "periodo_bueno_s": 14
    }
   },
