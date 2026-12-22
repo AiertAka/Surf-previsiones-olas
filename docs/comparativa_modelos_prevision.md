@@ -96,15 +96,15 @@ Es el ejemplo más completo de toda la cadena, según su [propia descripción](h
 
 ## 6. Dónde encaja nuestro proyecto
 
-Queremos hacer una versión pequeña de lo que hace Surfline, sin modelos costeros caros:
+El proyecto es una versión pequeña de lo que hace Surfline, sin modelos costeros caros:
 
 | Paso | Windguru | Surfline LOTUS | Nuestro proyecto |
 |---|---|---|---|
 | 1. Viento | Varios modelos | Sí | Open-Meteo |
 | 2. Oleaje en aguas profundas | Varios modelos | Sí | Copernicus IBI (histórico) y Open-Meteo / IBI (previsión) |
-| 3. Transformación a la costa | No | Sí (modelos costeros) | **Ventana de exposición** de cada spot: factor por dirección, periodo y marea |
-| 4. Ajuste por spot | No | ML con observaciones y forecasters | Calibración con boyas y, más adelante, con tus propias sesiones |
-| Generalizar a otros spots | Automático, pero sin corregir | Spot a spot | Basta con describir el spot (orientación, ventana, marea ideal) |
+| 3. Transformación a la costa | No | Sí (modelos costeros) | **Ventana de exposición** de cada spot: factor según la dirección del swell |
+| 4. Ajuste por spot | No | ML con observaciones y forecasters | Calibración con Copernicus, corrección con boyas y, más adelante, con sesiones propias |
+| Generalizar a otros spots | Automático, pero sin corregir | Spot a spot | Basta con describir el spot (coordenadas, orientación, marea y rangos) |
 
 La idea clave es el paso 3: en vez de simular la física de la costa con SWAN, describimos cada spot
 con pocos parámetros y aprendemos su efecto con los datos. Así sirve para spots nuevos y corrige
