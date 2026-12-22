@@ -54,7 +54,7 @@ Boya (corrección)    ─┘                                                  vi
 | Qué se midió | Resultado |
 |---|---|
 | Ventana calibrada frente a porcentaje fijo por pico | Entre un 27 y un 38 % menos de error (0,095 a 0,11 m) |
-| Mejor modelo de aprendizaje automático (red neuronal + contexto) | RMSE 0,068 m frente a 0,098 m de la ventana; R² 0,987 |
+| Mejor modelo de aprendizaje automático (red neuronal + contexto) | RMSE 0,067 m frente a 0,098 m de la ventana; R² 0,987 |
 | Pico nuevo (Ogella) sin datos propios / con un mes | 0,120 m / 0,089 m |
 | Series temporales en Laga a 24 h, solo con el pico / con el Atlántico | 0,46 m / 0,26 m |
 | Corrección con la boya de Bilbao-Vizcaya | Un 45 % menos de error a 1 h, un 22 % a 6 h y un 17 % a 24 h |
@@ -65,7 +65,7 @@ Boya (corrección)    ─┘                                                  vi
 Conviene leer el apartado 5 del informe antes de fiarse de la nota.
 
 - **Es una predicción de predicciones.** El error del viento previsto, del modelo de olas y de la traducción
-  a cada pico se va sumando. Los 0,068 m de la red solo miden la traducción, no el acierto a varios días.
+  a cada pico se va sumando. Los 0,067 m de la red solo miden la traducción, no el acierto a varios días.
 - **Son modelos sencillos.** Windguru, Surfline o Surf-Forecast combinan varios modelos, batimetría de alta
   resolución, cámaras y previsores humanos. Este proyecto no pretende ganarles.
 - **No hay validación en la playa.** No existe ninguna medida de las olas en la rompiente de estos picos.
