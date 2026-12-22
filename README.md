@@ -1,7 +1,7 @@
 # Surf previsiones olas
 
 Previsión de surf hecha desde cero con datos públicos y modelos propios para cinco picos de la costa de
-Bizkaia: **Lekeitio, Laga (Peñón y La Sponga), Ogella y Mundaka**. El proyecto descarga diez años de
+Bizkaia: **Lekeitio, Laga (Peñón y La Sponga), Ogella y Mundaka**. El proyecto descarga once años de
 oleaje, mide cuánto swell llega realmente a cada pico, compara modelos de aprendizaje automático y de
 series temporales, prevé los próximos siete días con una nota de 1 a 5 por hora y lo enseña en una
 pequeña web local.
@@ -42,7 +42,7 @@ Boya (corrección)    ─┘                                                  vi
 ```
 
 - **Ventana de exposición.** Es la fracción del swell de mar abierto que llega a cada pico según su
-  dirección. Se ajusta con una curva de cinco parámetros calibrada con diez años de Copernicus.
+  dirección. Se ajusta con una curva de cinco parámetros calibrada con once años de Copernicus.
 - **Altura al romper.** Sale de la fórmula de rotura de Komar y Gaughan, que tiene en cuenta el periodo.
 - **Nota.** Es el producto de cuatro puntuaciones (tamaño, periodo, viento y marea), así que basta un
   factor malo para estropear el día. Los rangos de cada pico salen de la experiencia local.
